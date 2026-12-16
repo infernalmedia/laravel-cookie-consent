@@ -16,7 +16,7 @@ class CookieConsentMiddleware
             return $response;
         }
 
-        if (!$this->containsBodyTag($response) || !$this->containsHeadTag($response)) {
+        if (!$this->containsBodyTag($response)) {
             return $response;
         }
 
@@ -32,32 +32,25 @@ class CookieConsentMiddleware
         return $this->getLastClosingBodyTagPosition($response->getContent()) !== false;
     }
 
-    protected function containsHeadTag(Response $response): bool
-    {
-        return $this->getLastClosingBodyTagPosition($response->getContent()) !== false;
-    }
-
-    /**
-     * @param Response $response
-     *
-     * @return Response
-     */
     protected function addCookieConsentScriptToResponse(Response $response): Response
     {
         $content = $response->getContent();
 
-        $closingBodyTagPosition = $this->getLastClosingBodyTagPosition($content);
         $closingHeadTagPosition = $this->getLastClosingHeadTagPosition($content);
+
+        if ($closingHeadTagPosition !== false) {
+            $content = ''
+                . substr($content, 0, $closingHeadTagPosition)
+                . view('cookie-consent::head')->render()
+                . substr($content, $closingHeadTagPosition);
+        }
+
+        $closingBodyTagPosition = $this->getLastClosingBodyTagPosition($content);
 
         $content = ''
             . substr($content, 0, $closingBodyTagPosition)
             . view('cookie-consent::index')->render()
             . substr($content, $closingBodyTagPosition);
-
-        $content = ''
-            . substr($content, 0, $closingHeadTagPosition)
-            . view('cookie-consent::head')->render()
-            . substr($content, $closingHeadTagPosition);
 
         return $response->setContent($content);
     }

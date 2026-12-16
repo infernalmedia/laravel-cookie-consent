@@ -92,6 +92,14 @@ class CookieConsentMiddlewareTest extends TestCase
         $this->assertSame(self::HTML_PAGE, $content);
     }
 
+    public function test_it_skips_the_head_view_when_the_response_has_no_head_tag(): void
+    {
+        $content = $this->get('no-head-tag')->getContent();
+
+        $this->assertStringNotContainsString('vendor/cookie-consent/css/cookie-consent.css', $content);
+        $this->assertStringContainsString('js-lcc-modal-alert', $content);
+    }
+
     public function test_it_skips_ignored_paths_with_wildcards(): void
     {
         config()->set('cookie-consent.ignored_paths', ['/docs/api*']);
