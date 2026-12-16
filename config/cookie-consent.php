@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'theme' => 'default',
+    'filament-nav-item-render-hook' => 'panels::user-menu.profile.after',
     'cookie_key' => '__cookie_consent',
     'cookie_value_analytics' => '2',
     'cookie_value_marketing' => '3',
