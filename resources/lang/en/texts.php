@@ -4,7 +4,7 @@ return [
     'alert_accept' => 'Accept all cookies',
     'alert_essentials_only' => 'Accept only necessary cookies',
     'alert_settings' => 'Adjust your preferences',
-    'alert_text' => 'We use browser cookies to operate and enhance our services, as well as for advertising purposes. Your privacy is important to us. If you\'re not comfortable with the use of this information, please review your settings before continuing your visit. <a class="lcc-link" href=":policyUrl" target="_blank">Personal Information and Privacy</a>',
+    'alert_text' => 'We use browser cookies to operate and enhance our services, as well as for advertising purposes. Your privacy is important to us. If you\'re not comfortable with the use of this information, please review your settings before continuing your visit. <a class="lcc-link" href=":policyUrl" target="_blank" rel="noopener noreferrer">Personal Information and Privacy</a>',
     'alert_title' => 'This website uses cookies',
     'alert_essential_only' => 'Accept only necessary cookies',
     'setting_analytics' => 'Analytical cookies',
@@ -20,5 +20,8 @@ return [
     'settings_close' => 'Close',
     'settings_save' => 'Save my selection',
     'settings_title' => 'Cookie settings',
-    'settings_text' => 'Our website stores four types of cookies. At any time you can choose which cookies you accept and which you refuse. You can read more about what cookies are and what types of cookies we store in our  <a href=":policyUrl" target="_blank" class="underline hover:no-underline">Cookie Policy</a>.'
+    'settings_text' => 'Our website stores four types of cookies. At any time you can choose which cookies you accept and which you refuse. You can read more about what cookies are and what types of cookies we store in our  <a href=":policyUrl" target="_blank" rel="noopener noreferrer" class="underline hover:no-underline">Cookie Policy</a>.',
+    'filament' => [
+        'settings_text' => 'Our website stores four types of cookies. At any time you can choose which cookies you accept and which you refuse. You can read more about what cookies are and what types of cookies we store in our <x-filament::link href=":policyUrl" target="_blank" rel="noopener noreferrer">Cookie Policy</x-filament::link>.',
+    ],
 ];

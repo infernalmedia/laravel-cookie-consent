@@ -4,7 +4,7 @@ return [
     'alert_accept' => 'Accepter tous les cookies',
     'alert_essentials_only' => 'Accepter seulement les cookies essentiels',
     'alert_settings' => 'Gérer vos préférences',
-    'alert_text' => 'Nous utilisons des témoins de navigation (cookies) afin d’opérer et d’améliorer nos services ainsi qu’à des fins publicitaires. Le respect de votre vie privée est important pour nous. Si vous n’êtes pas à l’aise avec l’utilisation de ces informations, veuillez revoir vos paramètres avant de poursuivre votre visite. <a class="lcc-link" href=":policyUrl" target="_blank">Renseignements personnels et Confidentialité</a>',
+    'alert_text' => 'Nous utilisons des témoins de navigation (cookies) afin d’opérer et d’améliorer nos services ainsi qu’à des fins publicitaires. Le respect de votre vie privée est important pour nous. Si vous n’êtes pas à l’aise avec l’utilisation de ces informations, veuillez revoir vos paramètres avant de poursuivre votre visite. <a class="lcc-link" href=":policyUrl" target="_blank" rel="noopener noreferrer">Renseignements personnels et Confidentialité</a>',
     'alert_title' => 'Ce site web utilise des cookies',
     'alert_essential_only' => 'Accepter seulement les cookies essentiels',
     'setting_analytics' => 'Cookies analytiques',
@@ -20,5 +20,8 @@ return [
     'settings_close' => 'Fermer',
     'settings_save' => 'Sauvegarder mon choix',
     'settings_title' => 'Cookie settings',
-    'settings_text' => 'Notre site web stocke quatre types de cookies. À tout moment, vous pouvez choisir celles que vous acceptez et celles que vous refusez. Vous pouvez en savoir plus sur ce que sont les cookies et sur les types de cookies que nous stockons dans notre <a href=":policyUrl" target="_blank">politique en matière de cookies</a>.'
+    'settings_text' => 'Notre site web stocke quatre types de cookies. À tout moment, vous pouvez choisir celles que vous acceptez et celles que vous refusez. Vous pouvez en savoir plus sur ce que sont les cookies et sur les types de cookies que nous stockons dans notre <a href=":policyUrl" target="_blank" rel="noopener noreferrer">politique en matière de cookies</a>.',
+    'filament' => [
+        'settings_text' => 'Notre site web stocke quatre types de cookies. À tout moment, vous pouvez choisir celles que vous acceptez et celles que vous refusez. Vous pouvez en savoir plus sur ce que sont les cookies et sur les types de cookies que nous stockons dans notre <x-filament::link href=":policyUrl" target="_blank" rel="noopener noreferrer">politique en matière de cookies</x-filament::link>.',
+    ],
 ];

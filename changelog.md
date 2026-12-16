@@ -2,6 +2,20 @@
 
 All notable changes to `Cookie Consent package` will be documented in this file.
 
+## 2.0.0 (unreleased)
+- Requires PHP 8.4+ and Laravel 12/13 (dropped Laravel < 12)
+- Added `skip_on_error_responses`, `cookie_secure` and `theme` config options (ported from statikbe/laravel-cookie-consent)
+- Added optional Filament theme with a configurable user-menu nav item
+- Added `window.cookieBannerConsentChange(callback)` so apps can react to consent changes
+- Consent cookie is scoped to `session.domain` and can be marked `Secure`
+- Fixed head-view injection on pages without a `</head>` tag
+- Fixed the Facebook Pixel poller rendering invalid JS when no pixel code is configured
+- Settings modal now returns focus to the element that opened it
+- Rebuilt the frontend toolchain on Vite 8 (laravel-mix removed, `wicg-inert` polyfill dropped, script tags are now `type="module"`)
+- Publish tags renamed to `cookie-config` / `cookie-public` / `cookie-views` / `cookie-lang` (old names kept as aliases)
+- Added a PHPUnit + orchestra/testbench suite and CI
+- Ships a Laravel Boost guideline + skill (`resources/boost/`) and an `llms.txt` for agent-assisted consumers
+
 ## 1.5.0
 - Updated to be compatible with Laravel 10
 - Added return types
