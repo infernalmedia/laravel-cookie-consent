@@ -15,9 +15,9 @@ jobs:
         laravel: ['12.*', '13.*']
         include:
           - laravel: '12.*'
-            testbench: '^9.0'
-          - laravel: '13.*'
             testbench: '^10.0'
+          - laravel: '13.*'
+            testbench: '^11.0'
 
     name: PHP ${{ matrix.php }} - Laravel ${{ matrix.laravel }}
 
