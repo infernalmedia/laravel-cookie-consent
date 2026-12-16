@@ -11,12 +11,13 @@ Guidance for coding agents working on `infernalmedia/laravel-cookie-consent` —
 
 ## Commands
 
-- JS/CSS build: `yarn install` then `yarn prod` (laravel-mix 6 / webpack; Node pinned in `.nvmrc` — `lts/erbium`, use nvm).
-- No test suite, no CI, no linter config exists in this repo yet. Verification = a clean `yarn prod` build plus manual review of the compiled diff in `public/`.
+- PHP tests: `composer install` then `composer test` (orchestra/testbench + PHPUnit; see `phpunit.xml.dist`).
+- JS/CSS build: `npm ci` then `npm run build` (Vite 8; Node pinned in `.nvmrc` — `lts/lithium`, use nvm). `npm run dev` watches.
+- Verification = green phpunit + clean `npm run build` + review of the compiled diff in `public/`. CI (`.github/workflows/tests.yml`) does the same and fails on stale `public/`.
 
 ## Hard-won rules
 
-- **`public/` is committed build output.** The package ships pre-compiled assets; consumer apps get them via `vendor:publish --tag=public`. After editing `resources/js` or `resources/sass`, run `yarn prod` and commit the rebuilt `public/` files in the same change — stale compiled assets are the most common silent failure here.
+- **`public/` is committed build output.** The package ships pre-compiled assets; consumer apps get them via `vendor:publish --tag=cookie-public`. After editing `resources/js` or `resources/sass`, run `npm run build` and commit the rebuilt `public/` files in the same change — stale compiled assets are the most common silent failure here.
 - **Cookie values are an external contract.** `true`/`2`/`3`/`false` are matched by regexes inside every consumer's Google Tag Manager container. Renaming them breaks deployed sites, not just this repo.
 - **Config reaches the browser through `data-*` attributes** on `.js-lcc-modal-alert` in `resources/views/index.blade.php`. A new config key needs all three: config entry, `data-*` attribute, `dataset` read in `cookie-consent.js`.
 - User-facing strings ship in `resources/lang/{en,fr,nl,es}/texts.php` — a new string goes in all four.
@@ -31,8 +32,9 @@ Guidance for coding agents working on `infernalmedia/laravel-cookie-consent` —
 
 ## Repo layout
 
-- `src/` — the only PHP: `CookieConsentServiceProvider` (views/translations/publishing) and `CookieConsentMiddleware` (HTML injection).
-- `config/cookie-consent.php` — publishable config.
-- `resources/` — `views/` (two Blade partials injected into responses), `js/`, `sass/`, `lang/` (en, fr, nl, es).
+- `src/` — the only PHP: `CookieConsentServiceProvider` (views/translations/publishing, Filament theme wiring) and `CookieConsentMiddleware` (HTML injection).
+- `config/cookie-consent.php` — publishable config, merged as defaults via `mergeConfigFrom`.
+- `resources/` — `views/` (two Blade partials injected into responses), `views-filament/` (Filament theme), `js/`, `sass/`, `lang/` (en, fr, nl, es).
+- `tests/` — PHPUnit suite on orchestra/testbench; the tested seam is `CookieConsentMiddleware::handle` via HTTP.
 - `public/` — compiled assets, committed (see above).
-- `docs/` — GTM setup guide + screenshots.
+- `docs/` — GTM setup guide + screenshots + `demo.html` for manual JS checks.

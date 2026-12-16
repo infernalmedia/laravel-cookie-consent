@@ -6,7 +6,7 @@
 
 The package includes a script & styling for a cookie banner and a modal where the visitor can select his/her cookie preferences.
 
-This package is mainly based on the one from spatie: https://github.com/spatie/laravel-cookie-consent
+This package is a fork of [statikbe/laravel-cookie-consent](https://github.com/statikbe/laravel-cookie-consent) (itself based on [spatie/laravel-cookie-consent](https://github.com/spatie/laravel-cookie-consent)), adapted for Québec's Law 25.
 
 With the only exception that you can choose which cookies you enable.
 This only works when Google Tag Manager is correctly configured (some regex config based on the value set in the cookie).
@@ -25,6 +25,11 @@ This only works when Google Tag Manager is correctly configured (some regex conf
 * [License](#license)
    
 
+## Requirements
+
+- PHP 8.4 or higher
+- Laravel 12 or 13
+
 ## Installation
 
 You can install the package via composer:
@@ -38,8 +43,10 @@ The package will automatically register itself.
 ### Cheat sheet
 
 ```bash
-php artisan vendor:publish --provider="Infernalmedia\CookieConsent\CookieConsentServiceProvider" --tag="public" --tag="config"
+php artisan vendor:publish --provider="Infernalmedia\CookieConsent\CookieConsentServiceProvider" --tag="cookie-public" --tag="cookie-config"
 ```
+
+The legacy tag names (`public`, `config`, `views`, `lang`) still work; the `cookie-*` names avoid collisions with other packages.
 
 Edit `app/Http/Kernel.php`
 
@@ -62,7 +69,7 @@ class Kernel extends HttpKernel
 
 First of all **you need to** publish the javascript and css files:
 ```bash
-php artisan vendor:publish --provider="Infernalmedia\CookieConsent\CookieConsentServiceProvider" --tag="public"
+php artisan vendor:publish --provider="Infernalmedia\CookieConsent\CookieConsentServiceProvider" --tag="cookie-public"
 ```
 
 Instead of including a snippet in your view, we will automatically add it. This is done using middleware using two methods:
@@ -115,7 +122,7 @@ This will add `cookie-consent::index` to the content of your response right befo
 If you want to modify the text shown in the dialog you can publish the lang-files with this command:
 
 ```bash
-php artisan vendor:publish --provider="Infernalmedia\CookieConsent\CookieConsentServiceProvider" --tag="lang"
+php artisan vendor:publish --provider="Infernalmedia\CookieConsent\CookieConsentServiceProvider" --tag="cookie-lang"
 ```
 
 This will publish this file to `lang/vendor/cookie-consent/en/texts.php`.
@@ -134,7 +141,7 @@ This will publish this file to `lang/vendor/cookie-consent/en/texts.php`.
 If you need full control over the contents of the dialog. You can publish the views of the package:
 
 ```bash
-php artisan vendor:publish --provider="Infernalmedia\CookieConsent\CookieConsentServiceProvider" --tag="views"
+php artisan vendor:publish --provider="Infernalmedia\CookieConsent\CookieConsentServiceProvider" --tag="cookie-views"
 ```
 
 This will copy the `index`  view file over to `resources/views/vendor/cookie-consent`.
@@ -142,7 +149,7 @@ This will copy the `index`  view file over to `resources/views/vendor/cookie-con
 The `cookie-settings` view file is just a snippet you need to place somewhere onto your page. Most preferably in the footer next to the url of your cookie policy.
 
 ```html 
-<a href="javascript:void(0)" class="js-lcc-settings-toggle">@lang('cookie-consent::texts.alert_settings')</a>
+<button type="button" class="js-lcc-settings-toggle">@lang('cookie-consent::texts.alert_settings')</button>
 ```
 
 This gives your visitor the opportunity to change the settings again.
@@ -152,28 +159,36 @@ This gives your visitor the opportunity to change the settings again.
 #### Config
 
 ```bash
-php artisan vendor:publish --provider="Infernalmedia\CookieConsent\CookieConsentServiceProvider" --tag="config"
+php artisan vendor:publish --provider="Infernalmedia\CookieConsent\CookieConsentServiceProvider" --tag="cookie-config"
 ```
 This is the contents of the published config-file:
 This will read the policy urls from your env. 
 ```php
 return [
+    'theme' => 'default',
+    'filament-nav-item-render-hook' => 'panels::user-menu.profile.after',
     'cookie_key' => '__cookie_consent',
     'cookie_value_analytics' => '2',
     'cookie_value_marketing' => '3',
     'cookie_value_both' => 'true',
     'cookie_value_none' => 'false',
     'cookie_expiration_days' => '365',
-    'gtm_event' => 'pageview',
-    'ignored_paths' => [],
-    'policy_url_en' => env('COOKIE_POLICY_URL_EN', null),
-    'policy_url_fr' => env('COOKIE_POLICY_URL_FR', null),
+    'gtm_event' => 'cookie_refresh',
+    'ignored_paths' => ['/renseignements-personnels-et-confidentialite', '/personal-information-and-privacy'],
+    'skip_on_error_responses' => false,
+    'cookie_secure' => env('COOKIE_CONSENT_SECURE', false),
+    'policy_url_en' => env('COOKIE_POLICY_URL_EN', '/personal-information-and-privacy'),
+    'policy_url_fr' =>  env('COOKIE_POLICY_URL_FR', '/renseignements-personnels-et-confidentialite'),
     'policy_url_nl' => env('COOKIE_POLICY_URL_NL', null),
     'facebook_pixel_code' => env('FACEBOOK_PIXEL_CODE', null),
 ];
 ```
 
 You can customize some settings that work with your GTM and Facebook Pixel.
+
+- `skip_on_error_responses`: when `true`, the banner is not injected into 4xx/5xx responses.
+- `cookie_secure`: when `true` (or `COOKIE_CONSENT_SECURE=true` in `.env`), the consent cookie is written with the `Secure` flag. The cookie is also scoped to `session.domain` when your app sets one.
+- `theme`: `'default'` renders the package's own markup; `'filament'` renders Filament-native modals (see [Filament theme](#filament-theme)).
 
 #### Don't show modal on cookie policy page or other pages
 
@@ -186,13 +201,30 @@ If you don't want the modal to be shown on certain pages you can add the relativ
 #### Translations
 
 ```bash
-php artisan vendor:publish --provider="Infernalmedia\CookieConsent\CookieConsentServiceProvider" --tag="lang"
+php artisan vendor:publish --provider="Infernalmedia\CookieConsent\CookieConsentServiceProvider" --tag="cookie-lang"
 ```
 
 #### Views
 
 ```bash
-php artisan vendor:publish --provider="Infernalmedia\CookieConsent\CookieConsentServiceProvider" --tag="views"
+php artisan vendor:publish --provider="Infernalmedia\CookieConsent\CookieConsentServiceProvider" --tag="cookie-views"
+```
+
+## Filament theme
+
+Set `'theme' => 'filament'` in `config/cookie-consent.php` to render the banner and settings modal with Filament components (Alpine-driven) instead of the built-in markup — useful on pages already styled by a Filament panel.
+
+- Skip the published stylesheet for this theme; include Filament's CSS and JS on pages outside a panel.
+- A "Cookie settings" entry is added to the Filament user menu. Its position is controlled by `filament-nav-item-render-hook` (a `Filament\View\PanelsRenderHook` value); set it to `null` to disable the nav item.
+
+## Reacting to consent changes
+
+After the bundled script loads you can register a callback that fires whenever the visitor's choice is saved:
+
+```js
+window.cookieBannerConsentChange = (value) => {
+    // value is 'true', '2' (analytics), '3' (marketing) or 'false'
+};
 ```
 
 ## Configure Google Tag Manager
