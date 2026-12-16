@@ -1,13 +1,16 @@
-<link rel="stylesheet"
-      type="text/css"
-      href="{{ asset('vendor/cookie-consent/css/cookie-consent.css') }}">
-
 @php
     $fbPixlCode = config('cookie-consent.facebook_pixel_code');
-    $cookieKey = config('cookie-consent.cookie_key');
+    $cookieKey = config('cookie-consent.cookie_key', '__cookie_consent');
+    $useDefaultTheme = config('cookie-consent.theme', 'default') === 'default';
 @endphp
-@if (array_key_exists($cookieKey, $_COOKIE) && $_COOKIE[$cookieKey] == 'true')
-    @if (!empty($fbPixlCode))
+@if ($useDefaultTheme)
+    <link rel="stylesheet"
+          type="text/css"
+          href="{{ asset('vendor/cookie-consent/css/cookie-consent.css') }}">
+@endif
+
+@if (!empty($fbPixlCode))
+    @if (array_key_exists($cookieKey, $_COOKIE) && $_COOKIE[$cookieKey] == 'true')
         <!-- Facebook Pixel Code -->
         <script>
             ! function(f, b, e, v, n, t, s) {
@@ -36,8 +39,7 @@
                  style="display:none"
                  src="https://www.facebook.com/tr?id={{ $fbPixlCode }}&ev=PageView&noscript=1" /></noscript>
         <!-- End Facebook Pixel Code -->
-    @endif
-@else
+    @else
     <!-- Load Facebook Pixel Code on Consent -->
     <script>
         window.addEventListener('load', initFbScript, false)
@@ -113,4 +115,5 @@
         }
     </script>
     <!-- End Facebook Pixel Code on Consent -->
+    @endif
 @endif
