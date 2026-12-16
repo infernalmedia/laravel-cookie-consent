@@ -2,7 +2,7 @@
 
 All notable changes to `Cookie Consent package` will be documented in this file.
 
-## 2.0.0 (unreleased)
+## 2.0.0 - 2026-12-16
 - Requires PHP 8.4+ and Laravel 12/13 (dropped Laravel < 12)
 - Added `skip_on_error_responses`, `cookie_secure` and `theme` config options (ported from statikbe/laravel-cookie-consent)
 - Added optional Filament theme with a configurable user-menu nav item
