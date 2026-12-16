@@ -34,7 +34,7 @@ Guidance for coding agents working on `infernalmedia/laravel-cookie-consent` —
 
 - `src/` — the only PHP: `CookieConsentServiceProvider` (views/translations/publishing, Filament theme wiring) and `CookieConsentMiddleware` (HTML injection).
 - `config/cookie-consent.php` — publishable config, merged as defaults via `mergeConfigFrom`.
-- `resources/` — `views/` (two Blade partials injected into responses), `views-filament/` (Filament theme), `js/`, `sass/`, `lang/` (en, fr, nl, es).
+- `resources/` — `views/` (two Blade partials injected into responses), `views-filament/` (Filament theme), `js/`, `sass/`, `lang/` (en, fr, nl, es), `boost/` (Laravel Boost guideline + skill shipped to consumers — keep in sync with the public API).
 - `tests/` — PHPUnit suite on orchestra/testbench; the tested seam is `CookieConsentMiddleware::handle` via HTTP.
 - `public/` — compiled assets, committed (see above).
 - `docs/` — GTM setup guide + screenshots + `demo.html` for manual JS checks.

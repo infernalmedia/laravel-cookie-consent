@@ -1,0 +1,26 @@
+# laravel-cookie-consent
+
+> Laravel package providing a cookie consent banner (analytics / marketing) compliant with Québec Law 25. Forked from statikbe/laravel-cookie-consent. A middleware injects the banner and its compiled assets into HTML GET responses.
+
+## Documentation
+
+- [readme.md](readme.md): installation, publish tags, configuration, usage
+- [ARCHITECTURE.md](ARCHITECTURE.md): middleware flow, cookie state machine, JS architecture, GTM contract
+- [upgrading.md](upgrading.md): version upgrade notes including 1.x to 2.0
+- [changelog.md](changelog.md): release history
+- [CONTRIBUTING.md](CONTRIBUTING.md): dev setup, testing, build and release workflow
+- [AGENTS.md](AGENTS.md): agent-oriented rules and project conventions
+
+## Key files
+
+- [config/cookie-consent.php](config/cookie-consent.php): all configuration keys with defaults
+- [src/CookieConsentMiddleware.php](src/CookieConsentMiddleware.php): response injection logic
+- [src/CookieConsentServiceProvider.php](src/CookieConsentServiceProvider.php): views, publish tags, view composers
+- [resources/views/index.blade.php](resources/views/index.blade.php): banner markup and PHP-to-JS data attribute bridge
+- [resources/js/cookie-consent.js](resources/js/cookie-consent.js): banner behaviour, cookie handling, GTM event, `window.cookieBannerConsentChange`
+- [resources/lang/en/texts.php](resources/lang/en/texts.php): banner copy (en, fr, nl, es available)
+
+## AI tooling
+
+- [resources/boost/guidelines/core.blade.php](resources/boost/guidelines/core.blade.php): Laravel Boost guideline offered to consumers on `boost:install`
+- [resources/boost/skills/cookie-consent-development/SKILL.md](resources/boost/skills/cookie-consent-development/SKILL.md): Laravel Boost skill for consumer applications

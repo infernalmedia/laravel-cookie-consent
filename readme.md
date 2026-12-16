@@ -231,6 +231,9 @@ window.cookieBannerConsentChange = (value) => {
 
 All the steps to configure your Google Tag Manager can be found [here](docs/google-tag-manager.md).
 
+## Laravel Boost
+
+The package ships a [Laravel Boost](https://github.com/laravel/boost) guideline and skill. When you run `php artisan boost:install` in an application that has this package installed, Boost offers `infernalmedia/laravel-cookie-consent` under third-party AI guidelines/skills — selecting it gives your agent the consent-cookie contract, publish tags and JS API. An [llms.txt](llms.txt) is also included at the repo root.
 
 ## Changelog
 
