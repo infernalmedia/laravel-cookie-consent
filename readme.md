@@ -107,8 +107,8 @@ Route::group([
 });
 ```
 
-This will add `cookieConsent::head` to the content of your response right before the closing head tag.
-This will add `cookieConsent::index` to the content of your response right before the closing body tag.
+This will add `cookie-consent::head` to the content of your response right before the closing head tag.
+This will add `cookie-consent::index` to the content of your response right before the closing body tag.
 
 ## Customizing the dialog texts
 
@@ -118,7 +118,7 @@ If you want to modify the text shown in the dialog you can publish the lang-file
 php artisan vendor:publish --provider="Infernalmedia\CookieConsent\CookieConsentServiceProvider" --tag="lang"
 ```
 
-This will publish this file to `resources/lang/vendor/cookieConsent/en/texts.php`.
+This will publish this file to `lang/vendor/cookie-consent/en/texts.php`.
  ```php
  
  return [
@@ -127,7 +127,7 @@ This will publish this file to `resources/lang/vendor/cookieConsent/en/texts.php
  ];
  ```
  
- If you want to translate the values to, for example, English, just copy that file over to `resources/lang/vendor/cookieConsent/fr/texts.php` and fill in the English translations.
+ If you want to translate the values to, for example, French, just copy that file over to `lang/vendor/cookie-consent/fr/texts.php` and fill in the French translations.
  
 ### Customizing the dialog contents
 
@@ -137,7 +137,7 @@ If you need full control over the contents of the dialog. You can publish the vi
 php artisan vendor:publish --provider="Infernalmedia\CookieConsent\CookieConsentServiceProvider" --tag="views"
 ```
 
-This will copy the `index`  view file over to `resources/views/vendor/cookieConsent`.
+This will copy the `index`  view file over to `resources/views/vendor/cookie-consent`.
 
 The `cookie-settings` view file is just a snippet you need to place somewhere onto your page. Most preferably in the footer next to the url of your cookie policy.
 
@@ -202,7 +202,7 @@ All the steps to configure your Google Tag Manager can be found [here](docs/goog
 
 ## Changelog
 
-Please see [CHANGELOG](CHANGELOG.md) for more information on what has changed recently.
+Please see [CHANGELOG](changelog.md) for more information on what has changed recently.
 
 ## Contributing
 
@@ -219,4 +219,4 @@ Please review [our security policy](../../security/policy) on how to report secu
 
 ## License
 
-The MIT License (MIT). Please see [License File](LICENSE.md) for more information.
+The MIT License (MIT). Please see [License File](license.md) for more information.
