@@ -108,4 +108,20 @@ class CookieConsentMiddlewareTest extends TestCase
 
         $this->assertSame(self::HTML_PAGE, $content);
     }
+
+    public function test_it_injects_into_error_responses_by_default(): void
+    {
+        $content = $this->get('missing-page')->getContent();
+
+        $this->assertStringContainsString('js-lcc-modal-alert', $content);
+    }
+
+    public function test_it_skips_error_responses_when_configured(): void
+    {
+        config()->set('cookie-consent.skip_on_error_responses', true);
+
+        $content = $this->get('missing-page')->getContent();
+
+        $this->assertSame(self::HTML_PAGE, $content);
+    }
 }

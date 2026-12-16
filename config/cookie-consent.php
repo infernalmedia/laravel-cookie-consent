@@ -9,6 +9,8 @@ return [
     'cookie_expiration_days' => '365',
     'gtm_event' => 'cookie_refresh',
     'ignored_paths' => ['/renseignements-personnels-et-confidentialite', '/personal-information-and-privacy'],
+    'skip_on_error_responses' => false,
+    'cookie_secure' => env('COOKIE_CONSENT_SECURE', false),
     'policy_url_en' => env('COOKIE_POLICY_URL_EN', '/personal-information-and-privacy'),
     'policy_url_fr' =>  env('COOKIE_POLICY_URL_FR', '/renseignements-personnels-et-confidentialite'),
     'policy_url_nl' => env('COOKIE_POLICY_URL_NL', null),
