@@ -23,4 +23,4 @@
 ## AI tooling
 
 - [resources/boost/guidelines/core.blade.php](resources/boost/guidelines/core.blade.php): Laravel Boost guideline offered to consumers on `boost:install`
-- [resources/boost/skills/cookie-consent-development/SKILL.md](resources/boost/skills/cookie-consent-development/SKILL.md): Laravel Boost skill for consumer applications
+- [resources/boost/skills/laravel-cookie-consent/SKILL.md](resources/boost/skills/laravel-cookie-consent/SKILL.md): Laravel Boost skill for consumer applications
