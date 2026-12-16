@@ -124,4 +124,15 @@ class CookieConsentMiddlewareTest extends TestCase
 
         $this->assertSame(self::HTML_PAGE, $content);
     }
+
+    public function test_it_exposes_session_domain_and_cookie_secure_to_javascript(): void
+    {
+        config()->set('session.domain', 'example.com');
+        config()->set('cookie-consent.cookie_secure', true);
+
+        $content = $this->get('html-page')->getContent();
+
+        $this->assertStringContainsString('data-session-domain="example.com"', $content);
+        $this->assertStringContainsString('data-cookie-secure="1"', $content);
+    }
 }

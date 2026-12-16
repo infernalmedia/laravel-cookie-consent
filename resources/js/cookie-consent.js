@@ -13,8 +13,6 @@ import {
     hideModal
 } from './util/modals';
 
-import 'wicg-inert';
-
 const modalAlert = document.querySelector('.js-lcc-modal-alert');
 const modalSettings = document.querySelector('.js-lcc-modal-settings');
 const backdrop = document.querySelector('.js-lcc-backdrop');

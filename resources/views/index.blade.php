@@ -135,5 +135,5 @@
 
 <div class="lcc-backdrop js-lcc-backdrop"
      style="display: none;"></div>
-<script type="text/javascript"
+<script type="module"
         src="{{ asset('vendor/cookie-consent/js/cookie-consent.js') }}"></script>

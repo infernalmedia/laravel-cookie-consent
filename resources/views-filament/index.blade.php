@@ -132,4 +132,4 @@
     </x-filament::modal>
 </div>
 
-<script type="text/javascript" src="{{ asset('vendor/cookie-consent/js/cookie-consent-filament.js') }}"></script>
+<script type="module" src="{{ asset('vendor/cookie-consent/js/cookie-consent-filament.js') }}"></script>
