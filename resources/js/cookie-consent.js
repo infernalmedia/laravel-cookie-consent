@@ -17,7 +17,6 @@ import 'wicg-inert';
 
 const modalAlert = document.querySelector('.js-lcc-modal-alert');
 const modalSettings = document.querySelector('.js-lcc-modal-settings');
-const modalSettingsTrigger = document.querySelector('button.js-lcc-settings-toggle');
 const backdrop = document.querySelector('.js-lcc-backdrop');
 const checkboxAnalytics = document.getElementById('lcc-checkbox-analytics');
 const checkboxMarketing = document.getElementById('lcc-checkbox-marketing');
@@ -29,10 +28,19 @@ const COOKIE_VALUE_NONE = modalAlert.dataset.cookieValueNone || 'false';
 const COOKIE_VALUE_BOTH = modalAlert.dataset.cookieValueBoth || 'true';
 const COOKIE_EXPIRATION_DAYS = modalAlert.dataset.cookieExpirationDays || '365';
 const GTM_EVENT = modalAlert.dataset.gtmEvent || 'pageview';
+const SESSION_DOMAIN = modalAlert.dataset.sessionDomain;
+const COOKIE_SECURE = !!modalAlert.dataset.cookieSecure;
 
 const ignoredPaths = modalAlert.dataset.ignoredPaths || null;
 
+let onConsentChange;
+let modalSettingsTrigger;
+
 initialize();
+
+window.cookieBannerConsentChange = (callback) => {
+    onConsentChange = callback;
+};
 
 function initialize() {
 
@@ -50,6 +58,11 @@ function initialize() {
     initSettings();
 
     addEventListener('click', '.js-lcc-settings-toggle', function () {
+
+        //  Remember the trigger that opened the modal, so focus can return to it on close.
+        if (!modalSettings || isHidden(modalSettings)) {
+            modalSettingsTrigger = this;
+        }
 
         toggleModalSettings();
     });
@@ -100,7 +113,7 @@ function toggleModalSettings() {
     function keyboardListener(event) {
         
         //  Close modal on pressing Escape key
-        if ((event.which || event.keyCode) == 27) {
+        if (event.key === 'Escape') {
 
             event.preventDefault();
 
@@ -119,7 +132,9 @@ function toggleModalSettings() {
             showModal(modalAlert, true);
         }
 
-        modalSettingsTrigger.focus();
+        if (modalSettingsTrigger) {
+            modalSettingsTrigger.focus();
+        }
     }
 }
 
@@ -150,7 +165,11 @@ function saveSettings() {
 
 function updateCookie(cookieValue) {
 
-    setCookie(COOKIE_KEY, COOKIE_EXPIRATION_DAYS, cookieValue);
+    setCookie(COOKIE_KEY, cookieValue, COOKIE_EXPIRATION_DAYS, SESSION_DOMAIN, COOKIE_SECURE);
+
+    if (onConsentChange) {
+        onConsentChange(cookieValue);
+    }
 
     //  Fire GTM event if dataLayer is found
     if (window.dataLayer) {
